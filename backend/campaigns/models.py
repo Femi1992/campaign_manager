@@ -1,6 +1,7 @@
 from decimal import Decimal
 from django.db import models
 
+# The below should be in a config file and imported, but for simplicity, I define them here
 _WARNING_THRESHOLD = Decimal('0.8')
 _OVERSPENT_THRESHOLD = Decimal('1.0')
 
@@ -18,10 +19,11 @@ class Campaign(models.Model):
     def __str__(self):
         return self.name
 
+    # This is should probably be a service layer method, but for simplicity, I put it here
     @property
     def status(self):
         if self.budget == 0:
-            return 'Overspent'
+            return 'No Budget'
         ratio = self.spend / self.budget
         if ratio < _WARNING_THRESHOLD:
             return 'OK'
